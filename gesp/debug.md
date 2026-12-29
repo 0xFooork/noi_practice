@@ -1,0 +1,3 @@
+## GESP 230517
+A A C C A D A D C D B A D B B -4
+T F T F F T F T T F -2
