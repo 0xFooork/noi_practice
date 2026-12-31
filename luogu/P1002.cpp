@@ -8,34 +8,35 @@ f(i,j) = f(i+1, j) + f(i, j+1)
 
 int main()
 {
-    freopen("P1002.in", "r", stdin);
+    // freopen("P1002.in", "r", stdin);
     ios::sync_with_stdio(false);
     cin.tie(nullptr);
-    int f[40][40] = {0}, s[40][40] = {0};
+    long long f[40][40] = {0}, s[40][40] = {0};
     int n, m, a, b;
     scanf("%d %d %d %d", &n, &m, &a, &b);
+    s[a][b] = 1;
     s[a + 2][b + 1] = 1;
-    if (b > 1)
+    if (b >= 1)
     {
         s[a + 2][b - 1] = 1;
     }
     s[a + 1][b + 2] = 1;
-    if (b > 2)
+    if (b >= 2)
     {
         s[a + 1][b - 2] = 1;
     }
-    if (a > 1)
+    if (a >= 1)
     {
         s[a - 1][b + 2] = 1;
-        if (b > 2)
+        if (b >= 2)
         {
             s[a - 1][b - 2] = 1;
         }
     }
-    if (a > 2)
+    if (a >= 2)
     {
         s[a - 2][b + 1] = 1;
-        if (b > 1)
+        if (b >= 1)
         {
             s[a - 2][b - 1] = 1;
         }
@@ -68,7 +69,7 @@ int main()
             }
         }
     }
-    printf("%d\n", f[m][n]);
+    printf("%lld\n", f[n][m]);
 
     return 0;
 }
